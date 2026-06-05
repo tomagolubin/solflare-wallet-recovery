@@ -1,0 +1,6 @@
+/solflare-wallet
+/solflare-wallet-recovery
+*.exe
+*.test
+*.out
+/dist/
