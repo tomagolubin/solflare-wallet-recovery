@@ -5,3 +5,9 @@ package main
 import (
 	"encoding/json"
 	"flag"
+	"fmt"
+	"os"
+
+	"github.com/tomagolubin/solflare-wallet-recovery/internal/config"
+	"github.com/tomagolubin/solflare-wallet-recovery/internal/solflarewallet"
+)
