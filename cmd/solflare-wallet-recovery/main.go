@@ -11,3 +11,10 @@ import (
 	"github.com/tomagolubin/solflare-wallet-recovery/internal/config"
 	"github.com/tomagolubin/solflare-wallet-recovery/internal/solflarewallet"
 )
+
+func main() {
+	if err := run(os.Args[1:]); err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+}
