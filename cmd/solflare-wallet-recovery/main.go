@@ -18,3 +18,10 @@ func main() {
 		os.Exit(1)
 	}
 }
+
+func run(args []string) error {
+	fs := flag.NewFlagSet("solflare-wallet-recovery", flag.ContinueOnError)
+	vaultPath := fs.String("vault", "", "path to the Solflare vault JSON file")
+	candidatesPath := fs.String("candidates", "", "path to a newline separated candidate list")
+	configPath := fs.String("config", "", "path to a JSON config file")
+	accounts := fs.Int("accounts", 0, "number of derivation paths to export")
