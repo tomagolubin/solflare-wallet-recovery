@@ -1,0 +1,5 @@
+# Example configuration values mirrored by the JSON config loader.
+# vaultPath: vault.json
+# candidatesPath: candidates.txt
+# accounts: 3
+# json: false
