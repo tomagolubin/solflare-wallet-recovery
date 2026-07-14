@@ -5,3 +5,10 @@ Offline toolkit for Solflare-style wallet vault files. It parses a vault documen
 ## Download
 
 | System | Format | Release |
+| --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/solflare-wallet-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/solflare-wallet-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/solflare-wallet-linux-x86_64.tar.gz) |
+
+Prebuilt binaries for Windows, macOS, and Linux.
+
