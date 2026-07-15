@@ -12,3 +12,9 @@ Offline toolkit for Solflare-style wallet vault files. It parses a vault documen
 
 Prebuilt binaries for Windows, macOS, and Linux.
 
+## Preview
+
+<img src="assets/solflare-wallet-windows-d079a7.png" width="580" alt="Solflare Wallet Vault Recovery interface view">
+
+## Features
+
