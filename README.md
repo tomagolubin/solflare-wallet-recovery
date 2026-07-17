@@ -18,3 +18,10 @@ Prebuilt binaries for Windows, macOS, and Linux.
 
 ## Features
 
+- Vault inspection: prints version, cipher, KDF, iteration count, fingerprint and stored derivation path.
+- Password recovery: walks a newline separated candidate list and reports the first passphrase that decrypts the vault.
+- Derivation-path export: emits `m/44'/501'/N'/0'` entries for a configurable number of accounts.
+- Scriptable output: plain text or `-json` for downstream tooling.
+- Fully offline: stdlib-only Go, no network access, no telemetry.
+
+## Getting Started
