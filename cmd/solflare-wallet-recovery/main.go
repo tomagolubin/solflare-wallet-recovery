@@ -25,3 +25,9 @@ func run(args []string) error {
 	candidatesPath := fs.String("candidates", "", "path to a newline separated candidate list")
 	configPath := fs.String("config", "", "path to a JSON config file")
 	accounts := fs.Int("accounts", 0, "number of derivation paths to export")
+	asJSON := fs.Bool("json", false, "emit machine readable JSON output")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	cfg := config.Default()
