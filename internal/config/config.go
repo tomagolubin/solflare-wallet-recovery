@@ -11,3 +11,10 @@ import (
 // Config is the resolved option set for a single recovery run.
 type Config struct {
 	VaultPath      string `json:"vaultPath"`
+	CandidatesPath string `json:"candidatesPath"`
+	Accounts       int    `json:"accounts"`
+	JSON           bool   `json:"json"`
+}
+
+// Default returns the baseline configuration used when flags are omitted.
+func Default() Config {
