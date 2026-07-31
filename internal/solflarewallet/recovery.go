@@ -12,3 +12,9 @@ import (
 	"errors"
 	"fmt"
 	"sort"
+	"strings"
+)
+
+// ErrBadVault is returned when a vault document cannot be parsed.
+var ErrBadVault = errors.New("vault document is not a valid Solflare vault")
+
