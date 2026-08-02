@@ -12,3 +12,10 @@ func TestEncryptDecryptRoundTrip(t *testing.T) {
 	}
 	raw, err := json.Marshal(vault)
 	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	parsed, err := ParseVault(raw)
+	if err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+	if _, ok := DecryptVault(parsed, "wrong guess"); ok {
