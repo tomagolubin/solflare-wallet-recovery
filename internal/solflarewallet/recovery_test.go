@@ -19,3 +19,10 @@ func TestEncryptDecryptRoundTrip(t *testing.T) {
 		t.Fatalf("parse: %v", err)
 	}
 	if _, ok := DecryptVault(parsed, "wrong guess"); ok {
+		t.Fatal("expected wrong passphrase to fail")
+	}
+	plain, ok := DecryptVault(parsed, "correct horse")
+	if !ok {
+		t.Fatal("expected correct passphrase to decrypt")
+	}
+	if string(plain) != "vault-payload" {
