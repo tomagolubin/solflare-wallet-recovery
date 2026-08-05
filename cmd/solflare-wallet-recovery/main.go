@@ -31,3 +31,10 @@ func run(args []string) error {
 	}
 
 	cfg := config.Default()
+	if *configPath != "" {
+		loaded, err := config.Load(*configPath)
+		if err != nil {
+			return err
+		}
+		cfg = loaded
+	}
