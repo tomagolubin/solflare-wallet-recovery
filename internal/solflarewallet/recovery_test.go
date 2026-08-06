@@ -26,3 +26,10 @@ func TestEncryptDecryptRoundTrip(t *testing.T) {
 		t.Fatal("expected correct passphrase to decrypt")
 	}
 	if string(plain) != "vault-payload" {
+		t.Fatalf("unexpected payload %q", plain)
+	}
+}
+
+func TestRecoverPassphraseAndDerivationPaths(t *testing.T) {
+	vault, err := EncryptVault("seed-phrase-42", []byte("seed material"), 32)
+	if err != nil {
