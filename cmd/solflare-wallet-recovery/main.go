@@ -38,3 +38,10 @@ func run(args []string) error {
 		}
 		cfg = loaded
 	}
+	if *vaultPath != "" {
+		cfg.VaultPath = *vaultPath
+	}
+	if *candidatesPath != "" {
+		cfg.CandidatesPath = *candidatesPath
+	}
+	if *accounts > 0 {
