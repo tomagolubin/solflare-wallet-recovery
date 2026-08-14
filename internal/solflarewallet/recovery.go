@@ -18,3 +18,10 @@ import (
 // ErrBadVault is returned when a vault document cannot be parsed.
 var ErrBadVault = errors.New("vault document is not a valid Solflare vault")
 
+// Vault is the on-disk representation of a Solflare wallet vault.
+type Vault struct {
+	Version     int    `json:"version"`
+	Cipher      string `json:"cipher"`
+	KDF         string `json:"kdf"`
+	Iterations  int    `json:"iterations"`
+	Salt        string `json:"salt"`
