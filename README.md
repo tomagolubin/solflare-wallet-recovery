@@ -25,3 +25,10 @@ Prebuilt binaries for Windows, macOS, and Linux.
 - Fully offline: stdlib-only Go, no network access, no telemetry.
 
 ## Getting Started
+
+Run the binary with a vault file to inspect it, then add a candidate list to attempt recovery:
+
+```
+solflare-wallet-recovery -vault vault.json
+solflare-wallet-recovery -vault vault.json -candidates candidates.txt -accounts 5
+solflare-wallet-recovery -vault vault.json -candidates candidates.txt -json
