@@ -33,3 +33,10 @@ func TestEncryptDecryptRoundTrip(t *testing.T) {
 func TestRecoverPassphraseAndDerivationPaths(t *testing.T) {
 	vault, err := EncryptVault("seed-phrase-42", []byte("seed material"), 32)
 	if err != nil {
+		t.Fatalf("encrypt: %v", err)
+	}
+	result := RecoverPassphrase(vault, []string{"alpha", "seed-phrase-42", "omega"})
+	if result == nil || !result.Matched {
+		t.Fatal("expected a matched candidate")
+	}
+	if result.Passphrase != "seed-phrase-42" {
