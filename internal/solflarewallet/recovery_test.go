@@ -40,3 +40,10 @@ func TestRecoverPassphraseAndDerivationPaths(t *testing.T) {
 		t.Fatal("expected a matched candidate")
 	}
 	if result.Passphrase != "seed-phrase-42" {
+		t.Fatalf("unexpected candidate %q", result.Passphrase)
+	}
+	paths := ExportDerivationPaths(3)
+	if len(paths) != 3 || paths[0] != "m/44'/501'/0'/0'" || paths[2] != "m/44'/501'/2'/0'" {
+		t.Fatalf("unexpected paths %v", paths)
+	}
+	index, err := ParseDerivationPath(paths[1])
