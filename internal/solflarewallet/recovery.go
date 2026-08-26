@@ -25,3 +25,10 @@ type Vault struct {
 	KDF         string `json:"kdf"`
 	Iterations  int    `json:"iterations"`
 	Salt        string `json:"salt"`
+	Ciphertext  string `json:"ciphertext"`
+	Derivation  string `json:"derivationPath"`
+	Fingerprint string `json:"fingerprint"`
+}
+
+// ParseVault decodes a vault document and validates the required fields.
+func ParseVault(raw []byte) (*Vault, error) {
