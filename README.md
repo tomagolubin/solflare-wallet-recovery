@@ -32,3 +32,10 @@ Run the binary with a vault file to inspect it, then add a candidate list to att
 solflare-wallet-recovery -vault vault.json
 solflare-wallet-recovery -vault vault.json -candidates candidates.txt -accounts 5
 solflare-wallet-recovery -vault vault.json -candidates candidates.txt -json
+```
+
+Options can also be supplied through `-config config.json`, where `vaultPath`, `candidatesPath`, `accounts` and `json` are accepted. Candidate files skip blank lines and lines beginning with `#`.
+
+## Screenshots
+
+| Runtime | Output |
