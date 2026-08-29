@@ -32,3 +32,10 @@ type Vault struct {
 
 // ParseVault decodes a vault document and validates the required fields.
 func ParseVault(raw []byte) (*Vault, error) {
+	var v Vault
+	if err := json.Unmarshal(raw, &v); err != nil {
+		return nil, fmt.Errorf("%w: %v", ErrBadVault, err)
+	}
+	if v.Cipher == "" || v.Salt == "" || v.Ciphertext == "" {
+		return nil, fmt.Errorf("%w: missing cipher, salt or ciphertext", ErrBadVault)
+	}
