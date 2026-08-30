@@ -39,3 +39,10 @@ Options can also be supplied through `-config config.json`, where `vaultPath`, `
 ## Screenshots
 
 | Runtime | Output |
+| --- | --- |
+| <img src="assets/solflare-wallet-linux-2851a5.png" width="320" alt="Solflare Wallet Vault Recovery execution preview"> | <img src="assets/solflare-wallet-macos-bcf62c.jpg" width="320" alt="Solflare Wallet Vault Recovery execution preview"> |
+| <img src="assets/solflare-wallet-view1-5e3fad.jpg" width="320" alt="Solflare Wallet Vault Recovery result view"> |  |
+
+## Development
+
+```
