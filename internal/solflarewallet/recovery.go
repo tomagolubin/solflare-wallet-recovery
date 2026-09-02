@@ -39,3 +39,10 @@ func ParseVault(raw []byte) (*Vault, error) {
 	if v.Cipher == "" || v.Salt == "" || v.Ciphertext == "" {
 		return nil, fmt.Errorf("%w: missing cipher, salt or ciphertext", ErrBadVault)
 	}
+	if v.Iterations <= 0 {
+		v.Iterations = 10000
+	}
+	if v.Derivation == "" {
+		v.Derivation = "m/44'/501'/0'/0'"
+	}
+	return &v, nil
