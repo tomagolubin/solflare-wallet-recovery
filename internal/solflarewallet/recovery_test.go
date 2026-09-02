@@ -47,3 +47,10 @@ func TestRecoverPassphraseAndDerivationPaths(t *testing.T) {
 		t.Fatalf("unexpected paths %v", paths)
 	}
 	index, err := ParseDerivationPath(paths[1])
+	if err != nil || index != 1 {
+		t.Fatalf("parse path: index=%d err=%v", index, err)
+	}
+	if _, err := ParseDerivationPath("m/44'/0'/0'/0'"); err == nil {
+		t.Fatal("expected unsupported path to be rejected")
+	}
+}
