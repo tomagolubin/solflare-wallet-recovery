@@ -18,3 +18,9 @@ type Config struct {
 
 // Default returns the baseline configuration used when flags are omitted.
 func Default() Config {
+	return Config{Accounts: 3}
+}
+
+// Load reads a JSON config file from disk and merges it over defaults.
+func Load(path string) (Config, error) {
+	cfg := Default()
