@@ -24,3 +24,10 @@ func Default() Config {
 // Load reads a JSON config file from disk and merges it over defaults.
 func Load(path string) (Config, error) {
 	cfg := Default()
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return cfg, err
+	}
+	if len(strings.TrimSpace(string(raw))) == 0 {
+		return cfg, errors.New("config file is empty")
+	}
