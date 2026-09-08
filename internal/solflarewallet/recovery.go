@@ -46,3 +46,9 @@ func ParseVault(raw []byte) (*Vault, error) {
 		v.Derivation = "m/44'/501'/0'/0'"
 	}
 	return &v, nil
+}
+
+// DeriveKey stretches a candidate passphrase with a salted SHA-256 chain.
+// The chain is deterministic and dependency free so recovery runs offline.
+func DeriveKey(passphrase string, salt []byte, iterations int) []byte {
+	if iterations < 1 {
