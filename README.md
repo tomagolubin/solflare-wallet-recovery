@@ -46,3 +46,10 @@ Options can also be supplied through `-config config.json`, where `vaultPath`, `
 ## Development
 
 ```
+.
+go.mod
+cmd/solflare-wallet-recovery/main.go
+internal/config/config.go
+internal/solflarewallet/recovery.go
+internal/solflarewallet/recovery_test.go
+```
