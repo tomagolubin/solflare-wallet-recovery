@@ -52,3 +52,10 @@ func ParseVault(raw []byte) (*Vault, error) {
 // The chain is deterministic and dependency free so recovery runs offline.
 func DeriveKey(passphrase string, salt []byte, iterations int) []byte {
 	if iterations < 1 {
+		iterations = 1
+	}
+	seed := make([]byte, 0, len(salt)+len(passphrase)+1)
+	seed = append(seed, salt...)
+	seed = append(seed, ':')
+	seed = append(seed, passphrase...)
+	sum := sha256.Sum256(seed)
