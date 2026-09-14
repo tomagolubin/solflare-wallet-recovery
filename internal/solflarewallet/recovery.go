@@ -59,3 +59,10 @@ func DeriveKey(passphrase string, salt []byte, iterations int) []byte {
 	seed = append(seed, ':')
 	seed = append(seed, passphrase...)
 	sum := sha256.Sum256(seed)
+	block := sum[:]
+	for i := 1; i < iterations; i++ {
+		h := sha256.New()
+		h.Write(block)
+		h.Write(salt)
+		next := h.Sum(nil)
+		block = next
