@@ -66,3 +66,10 @@ func DeriveKey(passphrase string, salt []byte, iterations int) []byte {
 		h.Write(salt)
 		next := h.Sum(nil)
 		block = next
+	}
+	return block
+}
+
+// DecryptVault attempts to open the vault with the supplied passphrase.
+// It returns the plaintext payload and true when the passphrase is correct.
+func DecryptVault(v *Vault, passphrase string) ([]byte, bool) {
