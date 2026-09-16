@@ -45,3 +45,10 @@ func run(args []string) error {
 		cfg.CandidatesPath = *candidatesPath
 	}
 	if *accounts > 0 {
+		cfg.Accounts = *accounts
+	}
+	if *asJSON {
+		cfg.JSON = true
+	}
+	if cfg.VaultPath == "" {
+		return fmt.Errorf("missing -vault path")
