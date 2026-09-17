@@ -31,3 +31,9 @@ func Load(path string) (Config, error) {
 	if len(strings.TrimSpace(string(raw))) == 0 {
 		return cfg, errors.New("config file is empty")
 	}
+	if err := json.Unmarshal(raw, &cfg); err != nil {
+		return cfg, err
+	}
+	if cfg.Accounts < 1 {
+		cfg.Accounts = 1
+	}
