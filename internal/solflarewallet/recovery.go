@@ -73,3 +73,10 @@ func DeriveKey(passphrase string, salt []byte, iterations int) []byte {
 // DecryptVault attempts to open the vault with the supplied passphrase.
 // It returns the plaintext payload and true when the passphrase is correct.
 func DecryptVault(v *Vault, passphrase string) ([]byte, bool) {
+	salt, err := hex.DecodeString(v.Salt)
+	if err != nil {
+		return nil, false
+	}
+	body, err := hex.DecodeString(v.Ciphertext)
+	if err != nil || len(body) < aes.BlockSize {
+		return nil, false
