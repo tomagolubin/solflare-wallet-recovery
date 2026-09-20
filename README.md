@@ -53,3 +53,9 @@ internal/config/config.go
 internal/solflarewallet/recovery.go
 internal/solflarewallet/recovery_test.go
 ```
+
+Build and test with the local Go toolchain only:
+
+```
+go build ./...
+go test ./...
