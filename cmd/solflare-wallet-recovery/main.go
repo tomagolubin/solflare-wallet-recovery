@@ -52,3 +52,9 @@ func run(args []string) error {
 	}
 	if cfg.VaultPath == "" {
 		return fmt.Errorf("missing -vault path")
+	}
+
+	raw, err := os.ReadFile(cfg.VaultPath)
+	if err != nil {
+		return err
+	}
