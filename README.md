@@ -59,3 +59,10 @@ Build and test with the local Go toolchain only:
 ```
 go build ./...
 go test ./...
+```
+
+The CLI entry point parses flags, loads the optional JSON config, and delegates vault parsing, candidate recovery and derivation-path export to the `internal/solflarewallet` package. Tests cover the encrypt/decrypt round trip, candidate matching and path parsing.
+
+<details>
+<summary>Extra output</summary>
+
