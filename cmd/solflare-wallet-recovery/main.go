@@ -58,3 +58,10 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	vault, err := solflarewallet.ParseVault(raw)
+	if err != nil {
+		return err
+	}
+
+	var result *solflarewallet.RecoveryResult
+	if cfg.CandidatesPath != "" {
