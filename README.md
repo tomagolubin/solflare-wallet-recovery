@@ -66,3 +66,10 @@ The CLI entry point parses flags, loads the optional JSON config, and delegates 
 <details>
 <summary>Extra output</summary>
 
+Passing `-json` prints a single object with the matched passphrase index, the decrypted account count and the exported derivation paths, which is convenient when chaining the tool with other scripts.
+
+</details>
+
+## Limitations
+
+The KDF is a dependency-free salted SHA-256 chain intended for offline vault documents; it is not a substitute for hardware-backed key storage. Recovery only succeeds when the correct passphrase appears in the supplied candidate list. Derivation paths follow the Solana `m/44'/501'/N'/0'` scheme and reject other coin types.
