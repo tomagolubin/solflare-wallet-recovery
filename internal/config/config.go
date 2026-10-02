@@ -37,3 +37,10 @@ func Load(path string) (Config, error) {
 	if cfg.Accounts < 1 {
 		cfg.Accounts = 1
 	}
+	return cfg, nil
+}
+
+// ReadCandidates loads one candidate passphrase per line, skipping blanks
+// and comment lines that start with a hash.
+func ReadCandidates(path string) ([]string, error) {
+	raw, err := os.ReadFile(path)
