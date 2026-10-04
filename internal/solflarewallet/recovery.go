@@ -80,3 +80,9 @@ func DecryptVault(v *Vault, passphrase string) ([]byte, bool) {
 	body, err := hex.DecodeString(v.Ciphertext)
 	if err != nil || len(body) < aes.BlockSize {
 		return nil, false
+	}
+	key := DeriveKey(passphrase, salt, v.Iterations)
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return nil, false
+	}
