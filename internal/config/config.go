@@ -44,3 +44,9 @@ func Load(path string) (Config, error) {
 // and comment lines that start with a hash.
 func ReadCandidates(path string) ([]string, error) {
 	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, line := range strings.Split(string(raw), "\n") {
+		line = strings.TrimSpace(line)
