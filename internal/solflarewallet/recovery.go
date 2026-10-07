@@ -86,3 +86,10 @@ func DecryptVault(v *Vault, passphrase string) ([]byte, bool) {
 	if err != nil {
 		return nil, false
 	}
+	iv := body[:aes.BlockSize]
+	payload := body[aes.BlockSize:]
+	if len(payload) == 0 || len(payload)%aes.BlockSize != 0 {
+		return nil, false
+	}
+	out := make([]byte, len(payload))
+	cipher.NewCBCDecrypter(block, iv).CryptBlocks(out, payload)
