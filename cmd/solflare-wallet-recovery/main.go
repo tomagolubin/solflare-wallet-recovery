@@ -65,3 +65,10 @@ func run(args []string) error {
 
 	var result *solflarewallet.RecoveryResult
 	if cfg.CandidatesPath != "" {
+		candidates, err := config.ReadCandidates(cfg.CandidatesPath)
+		if err != nil {
+			return err
+		}
+		result = solflarewallet.RecoverPassphrase(vault, candidates)
+	}
+
