@@ -78,3 +78,10 @@ func run(args []string) error {
 			"vault":           solflarewallet.Summary(vault),
 			"derivationPaths": paths,
 			"recovered":       result != nil,
+		}
+		if result != nil {
+			payload["passphrase"] = result.Passphrase
+			payload["payload"] = result.Payload
+		}
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
