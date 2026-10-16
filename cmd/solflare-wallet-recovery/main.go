@@ -72,3 +72,9 @@ func run(args []string) error {
 		result = solflarewallet.RecoverPassphrase(vault, candidates)
 	}
 
+	paths := solflarewallet.ExportDerivationPaths(cfg.Accounts)
+	if cfg.JSON {
+		payload := map[string]any{
+			"vault":           solflarewallet.Summary(vault),
+			"derivationPaths": paths,
+			"recovered":       result != nil,
