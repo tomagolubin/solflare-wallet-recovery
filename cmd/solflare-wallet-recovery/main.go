@@ -85,3 +85,10 @@ func run(args []string) error {
 		}
 		enc := json.NewEncoder(os.Stdout)
 		enc.SetIndent("", "  ")
+		return enc.Encode(payload)
+	}
+
+	fmt.Println("vault summary:")
+	for _, line := range solflarewallet.Summary(vault) {
+		fmt.Println("  " + line)
+	}
