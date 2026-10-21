@@ -93,3 +93,10 @@ func DecryptVault(v *Vault, passphrase string) ([]byte, bool) {
 	}
 	out := make([]byte, len(payload))
 	cipher.NewCBCDecrypter(block, iv).CryptBlocks(out, payload)
+	plain, ok := unpad(out)
+	if !ok {
+		return nil, false
+	}
+	return plain, true
+}
+
