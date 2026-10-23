@@ -92,3 +92,9 @@ func run(args []string) error {
 	for _, line := range solflarewallet.Summary(vault) {
 		fmt.Println("  " + line)
 	}
+	fmt.Println("derivation paths:")
+	for _, p := range paths {
+		fmt.Println("  " + p)
+	}
+	if cfg.CandidatesPath != "" {
+		if result == nil {
