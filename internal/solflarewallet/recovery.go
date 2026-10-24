@@ -100,3 +100,10 @@ func DecryptVault(v *Vault, passphrase string) ([]byte, bool) {
 	return plain, true
 }
 
+// EncryptVault seals a payload under a passphrase, producing a vault document.
+// It exists so recovery fixtures and round-trip checks stay reproducible.
+func EncryptVault(passphrase string, payload []byte, iterations int) (*Vault, error) {
+	salt := sha256.Sum256([]byte("solflare-vault-salt:" + passphrase))
+	key := DeriveKey(passphrase, salt[:], iterations)
+	block, err := aes.NewCipher(key)
+	if err != nil {
