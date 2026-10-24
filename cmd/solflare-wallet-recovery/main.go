@@ -98,3 +98,10 @@ func run(args []string) error {
 	}
 	if cfg.CandidatesPath != "" {
 		if result == nil {
+			fmt.Println("recovery: no candidate matched")
+		} else {
+			fmt.Println("recovery: matched candidate, payload recovered")
+		}
+	}
+	return nil
+}
