@@ -107,3 +107,10 @@ func EncryptVault(passphrase string, payload []byte, iterations int) (*Vault, er
 	key := DeriveKey(passphrase, salt[:], iterations)
 	block, err := aes.NewCipher(key)
 	if err != nil {
+		return nil, err
+	}
+	iv := sha256.Sum256(append([]byte("solflare-vault-iv:"), salt[:]...))
+	padded := pad(payload, aes.BlockSize)
+	out := make([]byte, len(padded))
+	cipher.NewCBCEncrypter(block, iv[:aes.BlockSize]).CryptBlocks(out, padded)
+	body := append(append([]byte{}, iv[:aes.BlockSize]...), out...)
