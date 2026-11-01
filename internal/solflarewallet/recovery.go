@@ -114,3 +114,9 @@ func EncryptVault(passphrase string, payload []byte, iterations int) (*Vault, er
 	out := make([]byte, len(padded))
 	cipher.NewCBCEncrypter(block, iv[:aes.BlockSize]).CryptBlocks(out, padded)
 	body := append(append([]byte{}, iv[:aes.BlockSize]...), out...)
+	fp := sha256.Sum256(payload)
+	return &Vault{
+		Version:     1,
+		Cipher:      "aes-256-cbc",
+		KDF:         "sha256-chain",
+		Iterations:  iterations,
