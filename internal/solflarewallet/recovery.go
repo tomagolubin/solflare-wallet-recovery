@@ -120,3 +120,10 @@ func EncryptVault(passphrase string, payload []byte, iterations int) (*Vault, er
 		Cipher:      "aes-256-cbc",
 		KDF:         "sha256-chain",
 		Iterations:  iterations,
+		Salt:        hex.EncodeToString(salt[:]),
+		Ciphertext:  hex.EncodeToString(body),
+		Derivation:  "m/44'/501'/0'/0'",
+		Fingerprint: hex.EncodeToString(fp[:8]),
+	}, nil
+}
+
