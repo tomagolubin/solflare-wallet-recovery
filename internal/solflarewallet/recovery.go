@@ -127,3 +127,10 @@ func EncryptVault(passphrase string, payload []byte, iterations int) (*Vault, er
 	}, nil
 }
 
+// RecoveryResult describes a single candidate evaluation.
+type RecoveryResult struct {
+	Passphrase string `json:"passphrase"`
+	Matched    bool   `json:"matched"`
+	Payload    string `json:"payload,omitempty"`
+}
+
