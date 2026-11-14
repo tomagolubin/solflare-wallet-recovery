@@ -134,3 +134,10 @@ type RecoveryResult struct {
 	Payload    string `json:"payload,omitempty"`
 }
 
+// RecoverPassphrase walks the candidate list in order and returns the first
+// passphrase that decrypts the vault. An empty candidate list yields nil.
+func RecoverPassphrase(v *Vault, candidates []string) *RecoveryResult {
+	for _, c := range candidates {
+		c = strings.TrimSpace(c)
+		if c == "" {
+			continue
