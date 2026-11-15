@@ -141,3 +141,9 @@ func RecoverPassphrase(v *Vault, candidates []string) *RecoveryResult {
 		c = strings.TrimSpace(c)
 		if c == "" {
 			continue
+		}
+		if plain, ok := DecryptVault(v, c); ok {
+			return &RecoveryResult{Passphrase: c, Matched: true, Payload: string(plain)}
+		}
+	}
+	return nil
