@@ -147,3 +147,10 @@ func RecoverPassphrase(v *Vault, candidates []string) *RecoveryResult {
 		}
 	}
 	return nil
+}
+
+// DerivationPath renders the canonical Solana derivation path for an account
+// index, matching the scheme used by Solflare vault exports.
+func DerivationPath(account int) string {
+	if account < 0 {
+		account = 0
