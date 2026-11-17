@@ -154,3 +154,10 @@ func RecoverPassphrase(v *Vault, candidates []string) *RecoveryResult {
 func DerivationPath(account int) string {
 	if account < 0 {
 		account = 0
+	}
+	return fmt.Sprintf("m/44'/501'/%d'/0'", account)
+}
+
+// ParseDerivationPath validates a path and returns its account index.
+func ParseDerivationPath(path string) (int, error) {
+	parts := strings.Split(strings.TrimSpace(path), "/")
