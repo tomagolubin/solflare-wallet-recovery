@@ -161,3 +161,10 @@ func DerivationPath(account int) string {
 // ParseDerivationPath validates a path and returns its account index.
 func ParseDerivationPath(path string) (int, error) {
 	parts := strings.Split(strings.TrimSpace(path), "/")
+	if len(parts) != 5 || parts[0] != "m" {
+		return 0, fmt.Errorf("invalid derivation path %q", path)
+	}
+	if parts[1] != "44'" || parts[2] != "501'" || parts[4] != "0'" {
+		return 0, fmt.Errorf("unsupported derivation path %q", path)
+	}
+	seg := strings.TrimSuffix(parts[3], "'")
