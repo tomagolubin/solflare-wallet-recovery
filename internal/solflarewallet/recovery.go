@@ -168,3 +168,10 @@ func ParseDerivationPath(path string) (int, error) {
 		return 0, fmt.Errorf("unsupported derivation path %q", path)
 	}
 	seg := strings.TrimSuffix(parts[3], "'")
+	index := 0
+	for i := 0; i < len(seg); i++ {
+		if seg[i] < '0' || seg[i] > '9' {
+			return 0, fmt.Errorf("invalid account index in %q", path)
+		}
+		index = index*10 + int(seg[i]-'0')
+	}
