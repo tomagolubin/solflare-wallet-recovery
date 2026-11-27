@@ -175,3 +175,9 @@ func ParseDerivationPath(path string) (int, error) {
 		}
 		index = index*10 + int(seg[i]-'0')
 	}
+	return index, nil
+}
+
+// ExportDerivationPaths lists the paths for accounts 0..count-1.
+func ExportDerivationPaths(count int) []string {
+	if count < 1 {
