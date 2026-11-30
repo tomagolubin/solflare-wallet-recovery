@@ -181,3 +181,10 @@ func ParseDerivationPath(path string) (int, error) {
 // ExportDerivationPaths lists the paths for accounts 0..count-1.
 func ExportDerivationPaths(count int) []string {
 	if count < 1 {
+		count = 1
+	}
+	paths := make([]string, 0, count)
+	for i := 0; i < count; i++ {
+		paths = append(paths, DerivationPath(i))
+	}
+	return paths
