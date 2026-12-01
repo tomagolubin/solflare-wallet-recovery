@@ -188,3 +188,10 @@ func ExportDerivationPaths(count int) []string {
 		paths = append(paths, DerivationPath(i))
 	}
 	return paths
+}
+
+// Summary renders a stable, sorted description of the vault metadata.
+func Summary(v *Vault) []string {
+	lines := []string{
+		fmt.Sprintf("version: %d", v.Version),
+		fmt.Sprintf("cipher: %s", v.Cipher),
