@@ -195,3 +195,10 @@ func Summary(v *Vault) []string {
 	lines := []string{
 		fmt.Sprintf("version: %d", v.Version),
 		fmt.Sprintf("cipher: %s", v.Cipher),
+		fmt.Sprintf("kdf: %s", v.KDF),
+		fmt.Sprintf("iterations: %d", v.Iterations),
+		fmt.Sprintf("derivation: %s", v.Derivation),
+		fmt.Sprintf("fingerprint: %s", v.Fingerprint),
+	}
+	sort.Strings(lines)
+	return lines
