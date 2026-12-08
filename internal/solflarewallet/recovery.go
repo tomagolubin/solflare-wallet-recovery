@@ -202,3 +202,10 @@ func Summary(v *Vault) []string {
 	}
 	sort.Strings(lines)
 	return lines
+}
+
+func pad(data []byte, size int) []byte {
+	n := size - len(data)%size
+	out := make([]byte, len(data)+n)
+	copy(out, data)
+	for i := len(data); i < len(out); i++ {
