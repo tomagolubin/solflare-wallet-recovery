@@ -209,3 +209,9 @@ func pad(data []byte, size int) []byte {
 	out := make([]byte, len(data)+n)
 	copy(out, data)
 	for i := len(data); i < len(out); i++ {
+		out[i] = byte(n)
+	}
+	return out
+}
+
+func unpad(data []byte) ([]byte, bool) {
