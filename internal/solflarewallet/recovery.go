@@ -222,3 +222,10 @@ func unpad(data []byte) ([]byte, bool) {
 	if n == 0 || n > aes.BlockSize || n > len(data) {
 		return nil, false
 	}
+	for i := len(data) - n; i < len(data); i++ {
+		if int(data[i]) != n {
+			return nil, false
+		}
+	}
+	return data[:len(data)-n], true
+}
